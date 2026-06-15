@@ -1,0 +1,122 @@
+import pandas as pd
+import numpy as np
+import itertools
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import PassiveAggressiveClassifier
+from sklearn.naive_bayes import MultinomialNB
+from sklearn import metrics
+import matplotlib.pyplot as plt
+
+dataset=pd.read_csv('Flrt & n.flrt msg.csv',index_col=None)
+dataset
+
+y=dataset["Label"]
+
+X_train, X_test, y_train, y_test = train_test_split(dataset['Message'], y, test_size=0.33, random_state=53)
+
+count_vectorizer = CountVectorizer(stop_words='english')
+count_train = count_vectorizer.fit_transform(X_train)
+print(count_train)
+count_test = count_vectorizer.transform(X_test)
+
+clf = MultinomialNB()
+clf.fit(count_train, y_train)
+pred = clf.predict(count_test)
+score = metrics.accuracy_score(y_test, pred)
+print("accuracy:   %0.3f" % score)
+cm = metrics.confusion_matrix(y_test, pred, labels=['Flirt Message', 'Non Flirt Message'])
+
+from sklearn.metrics import classification_report
+report=classification_report(y_test, pred)
+
+print(report)
+
+Need same pattern of code using CountVectorizer & TfidfVectorizer for models Logistic, KNN, SVM ,DT , multinomial NB,RF & PassiveAggressiveClassifier
+
+
+Logistic Regression - CountVectorizer
+Accuracy: 0.7941176470588235
+Confusion Matrix:
+ [[17  7]
+ [ 7 37]]
+ 
+ K-Nearest Neighbors - CountVectorizer
+Accuracy: 0.6470588235294118
+Confusion Matrix:
+ [[ 0 24]
+ [ 0 44]]
+ 
+ Support Vector Machine - CountVectorizer
+Accuracy: 0.7647058823529411
+Confusion Matrix:
+ [[10 14]
+ [ 2 42]]
+ 
+ Decision Tree - CountVectorizer
+Accuracy: 0.8088235294117647
+Confusion Matrix:
+ [[14 10]
+ [ 3 41]]
+ 
+Multinomial Naive Bayes - CountVectorizer
+Accuracy: 0.5735294117647058
+Confusion Matrix:
+ [[20  4]
+ [25 19]]
+ 
+ Random Forest - CountVectorizer
+Accuracy: 0.75
+Confusion Matrix:
+ [[10 14]
+ [ 3 41]]
+ 
+ Passive Aggressive Classifier - CountVectorizer
+Accuracy: 0.8088235294117647
+Confusion Matrix:
+ [[15  9]
+ [ 4 40]]
+ 
+ Logistic Regression - TfidfVectorizer
+Accuracy: 0.5441176470588235
+Confusion Matrix:
+ [[21  3]
+ [28 16]]
+ 
+ K-Nearest Neighbors - TfidfVectorizer
+Accuracy: 0.7794117647058824
+Confusion Matrix:
+ [[12 12]
+ [ 3 41]]
+ 
+ Support Vector Machine - TfidfVectorizer
+Accuracy: 0.75
+Confusion Matrix:
+ [[20  4]
+ [13 31]]
+ 
+ Decision Tree - TfidfVectorizer
+Accuracy: 0.7941176470588235
+Confusion Matrix:
+ [[13 11]
+ [ 3 41]]
+ 
+ Multinomial Naive Bayes - TfidfVectorizer
+Accuracy: 0.5882352941176471
+Confusion Matrix:
+ [[21  3]
+ [25 19]]
+ 
+ Random Forest - TfidfVectorizer
+Accuracy: 0.7941176470588235
+Confusion Matrix:
+ [[12 12]
+ [ 2 42]]
+ 
+ Passive Aggressive Classifier - TfidfVectorizer
+Accuracy: 0.6029411764705882
+Confusion Matrix:
+ [[20  4]
+ [23 21]]
+ 
+ which is the best model amoung this. and how to save that best model.

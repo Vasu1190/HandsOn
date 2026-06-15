@@ -1,0 +1,5 @@
+2026-06-05 17:04:18,088 - WARNING - [OPENAI INSTRUMENTOR] Error setting up OpenAI streaming wrappers: No module named 'openai.resources.beta.chat'
+2026-06-05 17:04:18,241 - WARNING - [OPENAI INSTRUMENTOR] Error setting up OpenAI streaming wrappers: No module named 'openai.resources.beta.chat'
+2026-06-05 17:04:18,328 - WARNING - end_session() is deprecated and will be removed in v4 in the future. Use agentops.end_trace() instead.
+2026-06-05 17:04:18,329 - WARNING - end_session called but no active trace context found.
+2026-06-05 17:04:19,374 - INFO - You're on the agentops free plan 🤔
